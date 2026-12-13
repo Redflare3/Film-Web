@@ -4,6 +4,7 @@ import FormTambahFilm from './components/FormTambahFilm'
 import CariFilmAPI from './components/CariFilmAPI'
 import DaftarFilm from './components/DaftarFilm'
 import Footer from './components/Footer'
+import { filterDanUrutFilm } from './utils/film'
 import './App.css'
 //Tempat CRUD nya
 const API_URL = 'http://localhost:3000/film'
@@ -111,17 +112,11 @@ function App() {
 
   const daftarGenre = ['Semua', ...new Set(daftarFilm.map((f) => f.genre))]
 
-  const kata = kataKunci.trim().toLowerCase()
-  const filmTampil = daftarFilm
-    .filter((f) => genreAktif === 'Semua' || f.genre === genreAktif)
-    .filter((f) =>
-      [f.judul, f.sutradara, f.genre].join(' ').toLowerCase().includes(kata)
-    )
-    .sort((a, b) => {
-      if (urutan === 'rating') return b.rating - a.rating
-      if (urutan === 'tahun') return b.tahun - a.tahun
-      return a.judul.localeCompare(b.judul)
-    })
+  const filmTampil = filterDanUrutFilm(daftarFilm, {
+    kataKunci,
+    genre: genreAktif,
+    urutan,
+  })
 
   return (
     <>

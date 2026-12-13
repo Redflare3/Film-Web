@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { validasiFilm } from '../utils/film'
 
 function FormTambahFilm({ onTambah }) {
   const [judul, setJudul] = useState('')
@@ -7,13 +8,23 @@ function FormTambahFilm({ onTambah }) {
   const [genre, setGenre] = useState('')
   const [rating, setRating] = useState('')
   const [cover, setCover] = useState('')
+  const [errorForm, setErrorForm] = useState([])
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (!judul.trim() || !genre.trim()) return
+    const hasil = validasiFilm({ judul, tahun, genre, rating })
+    if (!hasil.valid) {
+      setErrorForm(hasil.errors)
+      return
+    }
+    setErrorForm([])
 
     const genreRapi = genre.trim()
-
+    {errorForm.length > 0 && (
+      <ul className="form-error">
+        {errorForm.map((pesan) => <li key={pesan}>{pesan}</li>)}
+      </ul>
+    )}
     onTambah({
       judul: judul.trim(),
       sutradara: sutradara.trim() || 'Tidak diketahui',

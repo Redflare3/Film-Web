@@ -17,6 +17,10 @@ function Poster({ cover, judul }) {
       className="poster"
       src={cover}
       alt={`Cover film ${judul}`}
+      loading="lazy"
+      decoding="async"
+      width="300"
+      height="450"
       onError={() => setGagal(true)}
     />
   )

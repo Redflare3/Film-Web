@@ -202,6 +202,52 @@ GET https://api.tvmaze.com/search/shows?q={kata kunci}
 | Error + tombol "Coba Lagi" | !![alt text](image-3.png)|
  
 ---
+## ✅ Tugas 12 — Testing + Optimisasi Performa
+
+### Menjalankan unit test
+
+```bash
+cd katalog-film-frontend
+npm test
+```
+
+Test memakai **Vitest** dan ada di `src/utils/film.test.js` (16 test case, pola Arrange-Act-Assert).
+
+### Fungsi yang diuji (`src/utils/film.js`)
+
+| Fungsi | Kontrak singkat |
+|---|---|
+| `filterDanUrutFilm` | Menyaring berdasarkan genre dan kata kunci, lalu mengurutkan. Tidak mengubah array asli; `[]` jika tidak ada yang cocok. |
+| `validasiFilm` | Mengembalikan `{ valid, errors }`. Menolak judul/genre kosong, tahun di luar 1888-2100, rating di luar 0-10 atau kosong. |
+| `keFilm` | Mengubah data TVMaze ke format film. Memakai nilai cadangan jika data tidak lengkap. |
+
+### Hasil audit Lighthouse (Mobile)
+
+Diuji pada hasil build: `npm run build` lalu `npm run preview -- --port 5173 --strictPort`.
+
+| Metrik | Sebelum | Sesudah |
+|---|---|---|
+| Performance | 87 | **[isi]** |
+| LCP | **[isi]** | **[isi]** |
+| TBT | **[isi]** | **[isi]** |
+| CLS | **[isi]** | **[isi]** |
+
+**Rekomendasi teratas (sebelum):** **[isi 2-3 rekomendasi]**
+
+**Optimisasi yang diterapkan:** **[isi, mis. lazy loading + kompresi gambar, debounce pencarian]**
+
+**Mengapa berdampak:** **[1-2 kalimat dari penjelasan di dokumen]**
+
+### Screenshot
+
+| Tahap | Screenshot |
+|---|---|
+| Hasil unit test (16 lulus) | ![Test](docs/screenshots/12-01-test.png) |
+| Lighthouse sebelum | ![Sebelum](docs/screenshots/12-02-lighthouse-sebelum.png) |
+| Lighthouse sesudah | ![Sesudah](docs/screenshots/12-03-lighthouse-sesudah.png) |
+| Tampilan desktop | ![Desktop](docs/screenshots/12-04-desktop.png) |
+| Tampilan mobile | ![Mobile](docs/screenshots/12-05-mobile.png) |
+
 ## 🛠️ Teknologi
  
 - [React](https://react.dev/) dan [Vite](https://vite.dev/)

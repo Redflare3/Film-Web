@@ -1,14 +1,7 @@
 import { useState, useEffect } from 'react'
-
+import { keFilm } from '../utils/film'
 const API_URL = 'https://api.tvmaze.com/search/shows'
-const keFilm = (show) => ({
-  judul: show.name,
-  sutradara: show.network?.name || show.webChannel?.name || 'Tidak diketahui',
-  tahun: show.premiered ? Number(show.premiered.slice(0, 4)) : 0,
-  genre: show.genres[0] || 'Lainnya',
-  rating: show.rating?.average ?? 0,
-  cover: show.image?.medium || '',
-})
+
 function CariFilmAPI({ onTambah, judulTersimpan }) {
   const [input, setInput] = useState('')
   const [kataCari, setKataCari] = useState('sherlock')
