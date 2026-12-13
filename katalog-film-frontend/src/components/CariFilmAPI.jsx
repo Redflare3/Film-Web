@@ -16,9 +16,7 @@ function CariFilmAPI({ onTambah, judulTersimpan }) {
     async function ambilData() {
       setLoading(true)
       setError(null)
-
       try {
-        
         const response = await fetch(
           `${API_URL}?q=${encodeURIComponent(kataCari)}`,
           { signal: controller.signal }

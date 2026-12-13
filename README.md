@@ -238,15 +238,48 @@ Diuji pada hasil build: `npm run build` lalu `npm run preview -- --port 5173 --s
 
 **Mengapa berdampak:** **[1-2 kalimat dari penjelasan di dokumen]**
 
-### Screenshot
 
-| Tahap | Screenshot |
+
+## 🤖 Tugas 13 — Integrasi AI (Isi Form dengan AI)
+
+Pengguna menulis kalimat bebas tentang sebuah film, lalu AI (Groq) mengubahnya menjadi **draf** data film yang mengisi form. Data baru tersimpan hanya setelah pengguna menekan **Tambah** (human-in-the-loop).
+
+![Diagram arsitektur](docs/screenshots/13-diagram.png)
+
+### Endpoint
+
+| Method | Endpoint | Proteksi | Fungsi |
+|---|---|---|---|
+| `POST` | `/auth/login` | Publik | Login, mengembalikan JWT (berlaku 1 jam) |
+| `POST` | `/ai/isi-form` | JWT (`JwtAuthGuard`) | Ubah teks bebas (1-500 karakter) menjadi draf film |
+
+Respons `/ai/isi-form`: `{ "draf": { judul, sutradara, tahun, genre, rating, sinopsis }, "fallback": [ ... ] }`. Daftar `fallback` berisi field yang tidak berhasil diisi.
+
+### Variabel environment tambahan (`katalog-film-backend/.env`)
+
+| Variabel | Fungsi |
 |---|---|
-| Hasil unit test (16 lulus) | ![Test](docs/screenshots/12-01-test.png) |
-| Lighthouse sebelum | ![Sebelum](docs/screenshots/12-02-lighthouse-sebelum.png) |
-| Lighthouse sesudah | ![Sesudah](docs/screenshots/12-03-lighthouse-sesudah.png) |
-| Tampilan desktop | ![Desktop](docs/screenshots/12-04-desktop.png) |
-| Tampilan mobile | ![Mobile](docs/screenshots/12-05-mobile.png) |
+| `GROQ_API_KEY` | API key Groq (jangan di-commit) |
+| `AI_MODEL` | Model yang dipakai, mis. `openai/gpt-oss-20b` |
+| `JWT_SECRET` | Kunci penandatangan token login |
+| `ADMIN_USERNAME`, `ADMIN_PASSWORD` | Akun untuk login fitur AI |
+| `AI_DEBUG` | `true` mencetak balasan mentah model di terminal (hanya untuk pengujian) |
+
+Salin `.env.example` menjadi `.env`, lalu isi semua nilainya.
+
+### Cara mencoba
+
+1. Jalankan backend dan frontend seperti di bagian "Cara Menjalankan".
+2. Di kotak **Isi form dengan AI**, login memakai `ADMIN_USERNAME` dan `ADMIN_PASSWORD`.
+3. Ketik, misalnya: *Semalam nonton Dune Part Two, Denis Villeneuve, rilis 2024, sci-fi epik, kasih 9*.
+4. Form terisi sebagai draf. Periksa dan koreksi, lalu klik **Tambah** untuk menyimpan.
+
+### Pengamanan
+
+- API key hanya ada di backend, tidak pernah dikirim ke frontend.
+- Endpoint diproteksi guard JWT dan input divalidasi DTO (maksimal 500 karakter).
+- Balasan model dinormalisasi (`normalize()`): field di luar skema dibuang, nilai tidak valid diganti nilai cadangan.
+- Error dari provider tidak diteruskan mentah ke pengguna.
 
 ## 🛠️ Teknologi
  

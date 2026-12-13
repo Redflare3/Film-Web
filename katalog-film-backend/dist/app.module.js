@@ -10,12 +10,14 @@ exports.AppModule = void 0;
 const common_1 = require("@nestjs/common");
 const prisma_module_1 = require("./prisma/prisma.module");
 const film_module_1 = require("./film/film.module");
+const auth_module_1 = require("./auth/auth.module");
+const ai_module_1 = require("./ai/ai.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([
     (0, common_1.Module)({
-        imports: [prisma_module_1.PrismaModule, film_module_1.FilmModule],
+        imports: [prisma_module_1.PrismaModule, film_module_1.FilmModule, auth_module_1.AuthModule, ai_module_1.AiModule],
     })
 ], AppModule);
 //# sourceMappingURL=app.module.js.map

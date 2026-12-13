@@ -7,6 +7,7 @@ import { filterDanUrutFilm } from './utils/film'
 import './App.css'
 import { useState, useEffect, useMemo, useCallback } from 'react'
 import { useDebounce } from './hooks/useDebounce'
+import AiIsiForm from './components/AiIsiForm'
 
 //Tempat CRUD nya
 const API_URL = 'http://localhost:3000/film'
@@ -31,7 +32,13 @@ function App() {
   const [genreAktif, setGenreAktif] = useState('Semua')
   const [urutan, setUrutan] = useState('rating')
   const kataTunda = useDebounce(kataKunci, 300)
+  const [draf, setDraf] = useState(null)
+  const [versiDraf, setVersiDraf] = useState(0)
 
+  const terimaDraf = (hasil) => {
+    setDraf(hasil)
+    setVersiDraf((v) => v + 1)
+  }
   const daftarGenre = useMemo(
     () => ['Semua', ...new Set(daftarFilm.map((f) => f.genre))],
     [daftarFilm]
@@ -144,8 +151,8 @@ function App() {
       />
 
       <main className="page">
-        <FormTambahFilm onTambah={tambahFilm} />
-
+        <AiIsiForm onDraf={terimaDraf} />
+        <FormTambahFilm key={versiDraf} nilaiAwal={draf} onTambah={tambahFilm} />
         <CariFilmAPI
           onTambah={tambahFilm}
           judulTersimpan={judulTersimpan}
