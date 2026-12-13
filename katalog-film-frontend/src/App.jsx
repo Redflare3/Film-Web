@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react'
 import Navbar from './components/Navbar'
 import FormTambahFilm from './components/FormTambahFilm'
 import CariFilmAPI from './components/CariFilmAPI'
@@ -6,6 +5,9 @@ import DaftarFilm from './components/DaftarFilm'
 import Footer from './components/Footer'
 import { filterDanUrutFilm } from './utils/film'
 import './App.css'
+import { useState, useEffect, useMemo, useCallback } from 'react'
+import { useDebounce } from './hooks/useDebounce'
+
 //Tempat CRUD nya
 const API_URL = 'http://localhost:3000/film'
 
@@ -28,6 +30,27 @@ function App() {
   const [kataKunci, setKataKunci] = useState('')
   const [genreAktif, setGenreAktif] = useState('Semua')
   const [urutan, setUrutan] = useState('rating')
+  const kataTunda = useDebounce(kataKunci, 300)
+
+  const daftarGenre = useMemo(
+    () => ['Semua', ...new Set(daftarFilm.map((f) => f.genre))],
+    [daftarFilm]
+  )
+
+  const filmTampil = useMemo(
+    () =>
+      filterDanUrutFilm(daftarFilm, {
+        kataKunci: kataTunda,
+        genre: genreAktif,
+        urutan,
+      }),
+    [daftarFilm, kataTunda, genreAktif, urutan]
+  )
+
+  const judulTersimpan = useMemo(
+    () => daftarFilm.map((f) => f.judul.toLowerCase()),
+    [daftarFilm]
+  )
 
   useEffect(() => {
     const controller = new AbortController()
@@ -55,7 +78,7 @@ function App() {
     return () => controller.abort()
   }, [percobaan])
 
-  const tambahFilm = async (filmBaru) => {
+  const tambahFilm = useCallback(async (filmBaru) => {
     setPesan(null)
     try {
       const res = await fetch(API_URL, {
@@ -69,9 +92,9 @@ function App() {
     } catch (err) {
       setPesan(`Gagal menambah film: ${err.message}`)
     }
-  }
+  }, [])
 
-  const ubahRating = async (id, ratingLama) => {
+  const ubahRating = useCallback(async (id, ratingLama) => {
     const input = window.prompt('Rating baru (0-10):', ratingLama)
     if (input === null) return
 
@@ -94,10 +117,10 @@ function App() {
     } catch (err) {
       setPesan(`Gagal mengubah rating: ${err.message}`)
     }
-  }
+  }, [])
 
 
-  const hapusFilm = async (id) => {
+  const hapusFilm = useCallback(async (id) => {
     if (!window.confirm('Hapus film ini dari koleksi?')) return
 
     setPesan(null)
@@ -108,15 +131,7 @@ function App() {
     } catch (err) {
       setPesan(`Gagal menghapus film: ${err.message}`)
     }
-  }
-
-  const daftarGenre = ['Semua', ...new Set(daftarFilm.map((f) => f.genre))]
-
-  const filmTampil = filterDanUrutFilm(daftarFilm, {
-    kataKunci,
-    genre: genreAktif,
-    urutan,
-  })
+  }, [])
 
   return (
     <>
@@ -133,7 +148,7 @@ function App() {
 
         <CariFilmAPI
           onTambah={tambahFilm}
-          judulTersimpan={daftarFilm.map((f) => f.judul.toLowerCase())}
+          judulTersimpan={judulTersimpan}
         />
 
         <section id="koleksi" className="koleksi">

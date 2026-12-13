@@ -1,5 +1,5 @@
 import Poster from './Poster'
-
+import { memo } from 'react'
 function KartuFilm({
   id, judul, tahun, genre, sutradara, rating, cover, onHapus, onUbahRating,
 }) {
@@ -26,4 +26,4 @@ function KartuFilm({
   )
 }
 
-export default KartuFilm
+export default memo(KartuFilm)
