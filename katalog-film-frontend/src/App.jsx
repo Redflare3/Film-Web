@@ -10,7 +10,7 @@ import { useDebounce } from './hooks/useDebounce'
 import AiIsiForm from './components/AiIsiForm'
 
 //Tempat CRUD nya
-const API_URL = 'http://localhost:3000/film'
+const API_URL = `${import.meta.env.VITE_API_URL}/film`
 
 async function bacaError(res) {
   try {
